@@ -1,0 +1,10 @@
+{
+  "module": {
+    "name": "common",
+    "type": "har",
+    "description": "Common shared modules for SmartHome App",
+    "deviceTypes": [
+      "phone"
+    ]
+  }
+}

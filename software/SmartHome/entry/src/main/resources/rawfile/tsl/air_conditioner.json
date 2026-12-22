@@ -1,0 +1,144 @@
+{
+  "deviceType": "air_conditioner",
+  "name": "智能空调",
+  "icon": "❄️",
+  "version": "1.0.0",
+  "properties": [
+    {
+      "id": "power",
+      "name": "电源",
+      "type": "bool",
+      "rw": "rw",
+      "defaultValue": false
+    },
+    {
+      "id": "mode",
+      "name": "模式",
+      "type": "enum",
+      "rw": "rw",
+      "defaultValue": "cool",
+      "forceSegment": true,
+      "enumValues": [
+        { "value": "cool",       "label": "制冷", "icon": "❄️" },
+        { "value": "heat",       "label": "制热", "icon": "🔥" },
+        { "value": "fan",        "label": "送风", "icon": "🌀" },
+        { "value": "dehumidify", "label": "除湿", "icon": "💧" },
+        { "value": "auto",       "label": "自动", "icon": "🤖" }
+      ]
+    },
+    {
+      "id": "temperature",
+      "name": "温度",
+      "type": "range",
+      "rw": "rw",
+      "defaultValue": 26,
+      "min": 16,
+      "max": 30,
+      "step": 1,
+      "unit": "°C"
+    },
+    {
+      "id": "fanSpeed",
+      "name": "风速",
+      "type": "enum",
+      "rw": "rw",
+      "defaultValue": "auto",
+      "enumValues": [
+        { "value": "auto", "label": "自动" },
+        { "value": "low",  "label": "低" },
+        { "value": "mid",  "label": "中" },
+        { "value": "high", "label": "高" }
+      ]
+    },
+    {
+      "id": "swing",
+      "name": "风向",
+      "type": "enum",
+      "rw": "rw",
+      "defaultValue": "mid",
+      "enumValues": [
+        { "value": "auto", "label": "自动" },
+        { "value": "down", "label": "下" },
+        { "value": "mid",  "label": "中" },
+        { "value": "up",   "label": "上" }
+      ]
+    }
+  ],
+  "services": [
+    {
+      "id": "set_ac",
+      "name": "空调控制",
+      "desc": "设置空调运行参数 (电源/模式/温度/风速/风向)。所有参数均为可选，仅下发变更项。",
+      "params": [
+        {
+          "id": "power",
+          "type": "bool",
+          "required": false
+        },
+        {
+          "id": "mode",
+          "type": "enum",
+          "required": false,
+          "enumValues": [
+            { "value": "cool", "label": "制冷" },
+            { "value": "heat", "label": "制热" },
+            { "value": "fan",  "label": "送风" },
+            { "value": "dehumidify", "label": "除湿" },
+            { "value": "auto", "label": "自动" }
+          ]
+        },
+        {
+          "id": "temperature",
+          "type": "range",
+          "required": false,
+          "min": 16,
+          "max": 30,
+          "step": 1,
+          "unit": "°C"
+        },
+        {
+          "id": "fanSpeed",
+          "type": "enum",
+          "required": false,
+          "enumValues": [
+            { "value": "auto", "label": "自动" },
+            { "value": "low",  "label": "低" },
+            { "value": "mid",  "label": "中" },
+            { "value": "high", "label": "高" }
+          ]
+        },
+        {
+          "id": "swing",
+          "type": "enum",
+          "required": false,
+          "enumValues": [
+            { "value": "auto", "label": "自动" },
+            { "value": "down", "label": "下" },
+            { "value": "mid",  "label": "中" },
+            { "value": "up",   "label": "上" }
+          ]
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "DEVICE_STATE_CHANGED",
+      "name": "状态变更",
+      "fields": [
+        { "id": "power",       "type": "bool",  "desc": "电源状态" },
+        { "id": "mode",        "type": "enum",  "desc": "运行模式" },
+        { "id": "temperature", "type": "range", "desc": "设定温度" },
+        { "id": "fanSpeed",    "type": "enum",  "desc": "风速等级" },
+        { "id": "swing",       "type": "enum",  "desc": "风向" }
+      ]
+    },
+    {
+      "id": "DEVICE_STATUS_CHANGED",
+      "name": "上下线",
+      "fields": [
+        { "id": "online", "type": "bool", "desc": "在线状态" }
+      ]
+    }
+  ]
+}

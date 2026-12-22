@@ -1,0 +1,45 @@
+{
+  "deviceType": "door",
+  "name": "智能门锁",
+  "icon": "🚪",
+  "version": "1.1.0",
+  "properties": [
+    {
+      "id": "status",
+      "name": "门锁开关",
+      "type": "bool",
+      "rw": "rw",
+      "defaultValue": false
+    }
+  ],
+  "services": [
+    {
+      "id": "set_door",
+      "name": "门锁控制",
+      "desc": "控制门锁开关状态。ON → 开门 (open, 角度 90°)；OFF → 关门 (close, 角度 0°)。",
+      "params": [
+        {
+          "id": "status",
+          "type": "bool",
+          "required": true
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "DEVICE_STATE_CHANGED",
+      "name": "状态变更",
+      "fields": [
+        { "id": "status", "type": "bool", "desc": "门锁状态 (true=开门, false=关门)" }
+      ]
+    },
+    {
+      "id": "DEVICE_STATUS_CHANGED",
+      "name": "上下线",
+      "fields": [
+        { "id": "online", "type": "bool", "desc": "在线状态" }
+      ]
+    }
+  ]
+}

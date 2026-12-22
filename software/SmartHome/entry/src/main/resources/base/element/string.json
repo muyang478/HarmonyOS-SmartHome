@@ -1,0 +1,36 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "module description"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "description"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "label"
+    },
+    {
+      "name": "widget_display_name",
+      "value": "SmartHome"
+    },
+    {
+      "name": "widget_description",
+      "value": "Smart device overview"
+    },
+    {
+      "name": "bluetooth_permission_reason",
+      "value": "用于扫描附近的智能家居设备进行蓝牙配网"
+    },
+    {
+      "name": "internet_permission_reason",
+      "value": "用于与智能家居网关进行网络通信"
+    },
+    {
+      "name": "keep_background_reason",
+      "value": "用于在息屏后保持设备网络连接"
+    }
+  ]
+}

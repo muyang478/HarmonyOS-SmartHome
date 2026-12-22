@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>智能家居控制面板</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- ========== 顶部导航 ========== -->
+  <header class="header">
+    <div class="header-left">
+      <h1 class="logo">🏠 智能家居</h1>
+      <span class="subtitle">控制面板</span>
+    </div>
+    <div class="header-right">
+      <span class="status-indicator" id="connectionStatus" title="连接状态">
+        <span class="status-dot offline"></span>
+        <span id="statusText">未连接</span>
+      </span>
+    </div>
+  </header>
+
+  <!-- ========== 主内容区 ========== -->
+  <main class="main">
+    <!-- 统计概览 -->
+    <section class="stats-bar" id="statsBar">
+      <div class="stat-item">
+        <span class="stat-value" id="statTotal">0</span>
+        <span class="stat-label">设备总数</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-value online-count" id="statOnline">0</span>
+        <span class="stat-label">在线设备</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-value offline-count" id="statOffline">0</span>
+        <span class="stat-label">离线设备</span>
+      </div>
+    </section>
+
+    <!-- 设备卡片区域 -->
+    <section class="device-grid" id="deviceGrid">
+      <!-- 设备卡片由 JS 动态渲染 -->
+
+      <!-- 空状态占位 -->
+      <div class="empty-state" id="emptyState">
+        <div class="empty-icon">📡</div>
+        <p>等待设备连接...</p>
+        <p class="empty-hint">启动 ESP32 设备或手动添加设备</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== 底部信息栏 ========== -->
+  <footer class="footer">
+    <span>虚拟网关桥接服务</span>
+    <span class="sep">|</span>
+    <span id="gatewayUrl">http://localhost:3000</span>
+  </footer>
+
+  <!-- ========== JS 脚本 ========== -->
+  <script src="js/app.js"></script>
+</body>
+</html>

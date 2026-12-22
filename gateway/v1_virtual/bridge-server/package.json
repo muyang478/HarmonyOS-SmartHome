@@ -1,0 +1,20 @@
+{
+  "name": "iot-gateway-bridge",
+  "version": "1.0.0",
+  "description": "智能家居虚拟网关桥接服务 - HTTPS/WSS ↔ MQTTS (TLS 1.2 + AES-GCM 加密)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "mqtt": "^5.3.0",
+    "ws": "^8.16.0"
+  },
+  "devDependencies": {
+    "supertest": "^6.3.4"
+  }
+}

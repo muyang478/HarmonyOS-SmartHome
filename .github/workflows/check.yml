@@ -1,0 +1,26 @@
+name: Public release checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python tools/check_secrets.py --staged
+      - run: python tools/test_release.py
+      - run: python tools/package_release.py --staged
+      - run: python tools/setup_tls.py 192.0.2.10
+      - run: docker compose -f gateway/v1_virtual/docker-compose.yml config -q
+      - run: npm ci --ignore-scripts && npm test
+        working-directory: gateway/v1_virtual/bridge-server
+      - run: npm ci --ignore-scripts && npm test
+        working-directory: gateway/v1_virtual/cloud-backend

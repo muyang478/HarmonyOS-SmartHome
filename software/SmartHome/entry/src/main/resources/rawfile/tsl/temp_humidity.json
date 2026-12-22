@@ -1,0 +1,67 @@
+{
+  "deviceType": "temp_humidity",
+  "name": "温湿度传感器",
+  "icon": "🌡️",
+  "version": "1.0.0",
+  "properties": [
+    {
+      "id": "temperature",
+      "name": "温度",
+      "type": "float",
+      "rw": "r",
+      "unit": "°C"
+    },
+    {
+      "id": "humidity",
+      "name": "湿度",
+      "type": "float",
+      "rw": "r",
+      "unit": "%RH"
+    },
+    {
+      "id": "reportInterval",
+      "name": "上报间隔",
+      "type": "int",
+      "rw": "rw",
+      "min": 2,
+      "max": 3600,
+      "step": 1,
+      "unit": "秒"
+    }
+  ],
+  "services": [
+    {
+      "id": "set_temprh",
+      "name": "传感器配置",
+      "desc": "配置温湿度传感器的自动采集上报间隔。",
+      "params": [
+        {
+          "id": "reportInterval",
+          "type": "int",
+          "required": true,
+          "min": 2,
+          "max": 3600,
+          "step": 1,
+          "unit": "秒"
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "DEVICE_STATE_CHANGED",
+      "name": "状态变更",
+      "fields": [
+        { "id": "temperature", "type": "float", "desc": "当前温度 (°C)" },
+        { "id": "humidity",    "type": "float", "desc": "当前湿度 (%RH)" }
+      ]
+    },
+    {
+      "id": "DEVICE_STATUS_CHANGED",
+      "name": "上下线",
+      "fields": [
+        { "id": "online", "type": "bool", "desc": "在线状态" }
+      ]
+    }
+  ]
+}

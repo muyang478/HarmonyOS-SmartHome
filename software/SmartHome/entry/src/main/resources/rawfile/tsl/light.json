@@ -1,0 +1,72 @@
+{
+  "deviceType": "light",
+  "name": "智能灯",
+  "icon": "💡",
+  "version": "1.0.0",
+  "properties": [
+    {
+      "id": "powerState",
+      "name": "开关",
+      "type": "bool",
+      "rw": "rw",
+      "defaultValue": false
+    },
+    {
+      "id": "autoMode",
+      "name": "自动模式",
+      "type": "bool",
+      "rw": "rw",
+      "defaultValue": false
+    },
+    {
+      "id": "pirTriggered",
+      "name": "人体检测",
+      "type": "bool",
+      "rw": "r"
+    }
+  ],
+  "services": [
+    {
+      "id": "set_power",
+      "name": "开关控制",
+      "desc": "切换灯的开关状态 (继电器通断)。手动开关优先级最高，开灯时常亮。",
+      "params": [
+        {
+          "id": "powerState",
+          "type": "bool",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "set_auto_mode",
+      "name": "自动模式切换",
+      "desc": "启用/关闭 PIR 红外检测自动模式。自动模式仅在手动关灯时生效，实现人来灯亮、人走灯灭。",
+      "params": [
+        {
+          "id": "autoMode",
+          "type": "bool",
+          "required": true
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "DEVICE_STATE_CHANGED",
+      "name": "状态变更",
+      "fields": [
+        { "id": "powerState",   "type": "bool", "desc": "开关状态 (1=开/0=关)" },
+        { "id": "autoMode",     "type": "bool", "desc": "自动模式 (1=启用/0=关闭)" },
+        { "id": "pirTriggered", "type": "bool", "desc": "PIR 红外检测 (1=有人/0=无人，仅自动模式有效)" }
+      ]
+    },
+    {
+      "id": "DEVICE_STATUS_CHANGED",
+      "name": "上下线",
+      "fields": [
+        { "id": "online", "type": "bool", "desc": "在线状态" }
+      ]
+    }
+  ]
+}

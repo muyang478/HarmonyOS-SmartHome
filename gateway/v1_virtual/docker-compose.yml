@@ -1,0 +1,26 @@
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2.0
+    ports:
+      - "${BIND_IP:-127.0.0.1}:8883:8883"
+    volumes:
+      - ./mosquitto/config/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - ./certs:/mosquitto/certs:ro
+      - mqtt-data:/mosquitto/data
+  bridge-server:
+    build: ./bridge-server
+    depends_on: [mosquitto]
+    ports:
+      - "127.0.0.1:3000:3000"
+      - "${BIND_IP:-127.0.0.1}:3443:3443"
+    environment:
+      HTTP_BIND: 0.0.0.0
+      WEB_ROOT: /app/public
+      MQTT_BROKER: mqtts://mosquitto:8883
+      IOTDA_ENABLED: "false"
+    volumes:
+      - ./certs:/app/certs:ro
+      - ./bridge-server/data:/app/data
+      - ../../software/web:/app/public:ro
+volumes:
+  mqtt-data:

@@ -1,0 +1,17 @@
+{
+  "name": "iot-cloud-backend",
+  "version": "1.0.0",
+  "description": "华为云 IoTDA Token 中继服务 - 使用 IAM 凭证获取并缓存 Token",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.18.2"
+  },
+  "devDependencies": {
+    "supertest": "^6.3.4"
+  }
+}
